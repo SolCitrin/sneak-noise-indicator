@@ -1,13 +1,11 @@
-# Noise and Light Level Indicators
+# Noise and Light Indicators
 
 ## Description
 Sneaking in Skyrim is guesswork. Did that step make a noise? Is running in boots too loud? Did the guard hear the bow? Is this shadow dark enough? It's all vibes.
 
-Noise and Light Level Indicators puts two small meters beside your crosshair while you sneak: one for noise, one for light. They show exactly what the game itself works out.
+Noise and Light Indicators puts two small meters beside your crosshair while you sneak: one for noise, one for light. They show exactly what the game itself works out.
 
-**New in 1.1.0:** a light meter, right next to the noise meter, so you can see how well the dark hides you. I'm sorry it took me so long to get this one out. Thank you for waiting. Support for Skyrim 1.5.97 is planned.
-
-The mod has a new name too: it was called Sneak Noise Indicator. Its files and its page in the Mod Configuration menu still carry the old name.
+**New in 1.2.0:** the mod no longer switches itself off on PCs where the Windows user name has letters the PC's language setting doesn't cover. And there is a second settings page, in SKSE Menu Framework: with that installed, you can play without this mod's plugin file. Support for Skyrim 1.5.97 is still planned.
 
 **Noise:** the more of its nine steps light up, the louder you are. It counts how fast you move, the weight of your armour, Muffle and other effects, and loud actions like a weapon swing, a spell or a bow shot.
 
@@ -30,11 +28,11 @@ I made it for my own stealth archer in LoreRim, where the sneak settings are not
 - **The game's own sums:** moving, running, armour weight, Muffle and similar effects, and actions such as swinging, casting and shooting. A loud action keeps its steps lit for as long as the game counts it, which it turns out is shockingly long at times.
 - **Rain sign:** with Dynamic Weather and Time Based Detection installed, a small cloud shows while rain makes you harder to hear, and the noise meter takes it into account.
 - **Two shapes:** arcs or flat bars, turned to any side of the crosshair. Left of the crosshair by default.
-- **Settings in the game:** each meter has its own switch and opacity. Shape, rotation, size and position apply to both. All in the Mod Configuration menu, with a live preview. Changes are kept for every save.
+- **Settings in the game:** each meter has its own switch and opacity. Shape, rotation, size and position apply to both. All in the Mod Configuration menu or in SKSE Menu Framework, with a live preview. Changes are kept for every save. Both menus change the same settings, so use whichever you like. The meters themselves are the same either way.
 - **Out of the way:** shows only while sneaking. Hidden in menus, conversations, loading screens and while the HUD is off.
 - **Prisma UI or Magelight UI:** works with either one. I use Prisma primarily.
 - **Bug report:** one button packs the logs into one .zip for you to send.
-- **Small footprint:** one light plugin (ESL) that holds only the settings page. No changes to the game's code, nothing in the world.
+- **Small footprint:** one light plugin (ESL) that holds only the Mod Configuration menu page. With SKSE Menu Framework you don't need it. No changes to the game's code, nothing in the world.
 
 ## Good to know about light
 The game's idea of light is not always what your eyes tell you. In vanilla Skyrim, the shade of a house at noon can hide you better than the open street at midnight. That is not a bug in the meter: it shows the number the game uses.
@@ -44,7 +42,7 @@ The game's idea of light is not always what your eyes tell you. In vanilla Skyri
 - SKSE64 (Skyrim Script Extender) for your game version. Tested with 2.2.6 on 1.6.1170.
 - Address Library for SKSE Plugins (All in One). Tested with version 11.
 - Prisma UI - Next-Gen Web UI Framework or Magelight UI 1.10.0 or newer. Tested with Prisma UI 1.4.1 and Magelight UI 1.11.0.
-- SkyUI for the settings page. Without it the meters still work; change the settings in SneakNoiseIndicator.ini instead.
+- SkyUI or SKSE Menu Framework for the settings page. Without either the meters still work; change the settings in SneakNoiseIndicator.ini instead.
 
 ## Recommended Companion Mods
 Sneaking by light works much better in LoreRim than in the plain game. These two mods are part of the reason, together with LoreRim's own stealth rules. Each also works on its own.
@@ -53,16 +51,18 @@ Sneaking by light works much better in LoreRim than in the plain game. These two
 
 ## Compatibility
 - **Dynamic Weather and Time Based Detection** - With it installed, the noise meter follows its rain changes and the rain sign shows while it lowers enemy hearing. Without it, rain changes nothing and no cloud shows. Tested with 2.1.4 in LoreRim.
+- **SKSE Menu Framework** - Adds a settings page for this mod to its window. The plugin file is then optional. Tested with 3.18.
+- **Baked Goods - Skyrim Engine Fixes** - It repairs how the game counts the noise of loud actions. The noise meter sees that repair and follows it. Tested with 1.9.4.
 - **Mods that change sneak settings** (Requiem, LoreRim and others) - The meters read the game's live settings, so their changes show up on them. Tested in LoreRim.
 - **Prisma UI and Magelight UI** - Prisma UI is used first. With only Magelight UI installed, it uses that; the ini can switch the order (iUIMod).
 
 ## Installation instructions
 1. Install the requirements above first.
-2. Install this mod with your mod manager and enable SneakNoiseIndicator.esp.
+2. Install this mod with your mod manager and enable SneakNoiseIndicator.esp. If you use SKSE Menu Framework, you can leave the .esp off.
 3. Sneak. The meters show left of the crosshair.
-4. Change their look, or switch one off, in the Mod Configuration menu, under Sneak Noise Indicator.
+4. Change their look, or switch one off, in the Mod Configuration menu, or in SKSE Menu Framework, under Noise and Light Indicators.
 
-Updating from 1.0.0: install 1.1.0 in place of it. Your settings are kept.
+Updating from an older version: install 1.2.0 in place of it. Your settings are kept. The mod was once called Sneak Noise Indicator, and its files still are.
 
 Settings you change in the game are kept in Documents\My Games\Skyrim Special Edition\SKSE\SneakNoiseIndicator_Settings.ini and apply to every save. Delete that file to go back to the defaults.
 
@@ -74,19 +74,8 @@ Installing by hand: copy everything in the archive except README.txt into your S
 
 Safe to add mid-playthrough.
 
-## Known issue
-**On some PCs the mod switches itself off.** This happens when your Windows user name, or the path to your Documents folder, has letters that your PC's language setting doesn't cover: for example a Russian, Polish or Chinese name on an English Windows. SKSE may then say at the start that a DLL plugin has failed to load correctly, and no meter ever shows. Version 1.0.0 has this problem too. The next version will fix it.
-
-Until then, a Windows setting gets around it (Windows 10 and 11):
-1. Press Win+R, type intl.cpl and press Enter. The Region window opens.
-2. Open the Administrative tab and click "Change system locale...".
-3. Tick "Beta: Use Unicode UTF-8 for worldwide language support" and click OK.
-4. Restart Windows.
-
-This setting is for the whole PC, not only for Skyrim, and some older programs can show wrong letters with it. To switch it back, untick the box in the same place and restart again.
-
 ## Bug reports
-1. In the Mod Configuration menu, open Sneak Noise Indicator, page Help.
+1. Open Noise and Light Indicators, page Help, in the Mod Configuration menu or in SKSE Menu Framework.
 2. **Create bug report** packs everything needed into one .zip and shows it in Windows Explorer behind the game (Alt+Tab).
 3. **Report on GitHub**, on the same page, opens a new issue here: fill in the form and drag the .zip into it.
 
@@ -100,8 +89,9 @@ Patches, translations and add-ons welcome: credit SolCitrin. Mod lists and mod p
 - Severause, for Magelight UI.
 - Zzyxz, for the MIT CommonLibSSE-NG, and Ryan-rsm-McKenzie, for the original CommonLibSSE.
 - The author of Dynamic Weather and Time Based Detection. No code was used; the rain sign reads its setting.
+- The author of SKSE Menu Framework. No code was used.
 - The SKSE team and the SkyUI team.
 
 ## User appreciation
 - Goodwick - suggested a light meter (1.1.0).
-- WallRockTree - suggested settings without an esp, and asked good questions about other stealth mods.
+- WallRockTree - suggested settings without an esp (1.2.0), and asked good questions about other stealth mods.
