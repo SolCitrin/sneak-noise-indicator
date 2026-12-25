@@ -1,11 +1,11 @@
-# Noise and Light Indicators
+# Sneak Noise and Light Indicators
 
 ## Description
 Sneaking in Skyrim is guesswork. Did that step make a noise? Is running in boots too loud? Did the guard hear the bow? Is this shadow dark enough? It's all vibes.
 
-Noise and Light Indicators puts two small meters beside your crosshair while you sneak: one for noise, one for light. They show exactly what the game itself works out.
+Sneak Noise and Light Indicators puts two small meters beside your crosshair while you sneak: one for noise, one for light. They show exactly what the game itself works out.
 
-**New in 1.2.0:** the mod no longer switches itself off on PCs where the Windows user name has letters the PC's language setting doesn't cover. And there is a second settings page, in SKSE Menu Framework: with that installed, you can play without this mod's plugin file. Support for Skyrim 1.5.97 is still planned.
+**New in 1.2.1:** a new name, so you find it when you search for sneak mods, and an installer that asks which settings page you want: the Mod Configuration menu, or SKSE Menu Framework without a plugin file. Bug reports now also leave out your other characters' names and your PC's name. Support for Skyrim 1.5.97 is still planned.
 
 **Noise:** the more of its nine steps light up, the louder you are. It counts how fast you move, the weight of your armour, Muffle and other effects, and loud actions like a weapon swing, a spell or a bow shot.
 
@@ -39,10 +39,10 @@ The game's idea of light is not always what your eyes tell you. In vanilla Skyri
 
 ## Requirements
 - Skyrim 1.6.1170 or 1.7.104 (the newest Steam version). Tested on both. Not for Skyrim 1.5.97 yet, and not for Skyrim VR.
-- SKSE64 (Skyrim Script Extender) for your game version. Tested with 2.2.6 on 1.6.1170.
-- Address Library for SKSE Plugins (All in One). Tested with version 11.
-- Prisma UI - Next-Gen Web UI Framework or Magelight UI 1.10.0 or newer. Tested with Prisma UI 1.4.1 and Magelight UI 1.11.0.
-- SkyUI or SKSE Menu Framework for the settings page. Without either the meters still work; change the settings in SneakNoiseIndicator.ini instead.
+- SKSE64 (Skyrim Script Extender) for your game version. Tested with 2.2.6 on 1.6.1170 and 2.3.1 on 1.7.104.
+- Address Library for SKSE Plugins (All in One). Tested with versions 11 and 13.
+- Prisma UI - Next-Gen Web UI Framework or Magelight UI 1.10.0 or newer. Tested with Prisma UI 1.4.1 on 1.6.1170, Prisma UI 1.5.1 on 1.7.104, and Magelight UI 1.11.0.
+- Optional: SkyUI or SKSE Menu Framework, for the settings page. Without either the meters still work; change the settings in SneakNoiseIndicator.ini instead.
 
 ## Recommended Companion Mods
 Sneaking by light works much better in LoreRim than in the plain game. These two mods are part of the reason, together with LoreRim's own stealth rules. Each also works on its own.
@@ -51,18 +51,22 @@ Sneaking by light works much better in LoreRim than in the plain game. These two
 
 ## Compatibility
 - **Dynamic Weather and Time Based Detection** - With it installed, the noise meter follows its rain changes and the rain sign shows while it lowers enemy hearing. Without it, rain changes nothing and no cloud shows. Tested with 2.1.4 in LoreRim.
-- **SKSE Menu Framework** - Adds a settings page for this mod to its window. The plugin file is then optional. Tested with 3.18.
+- **SKSE Menu Framework** - Adds a settings page for this mod to its window. The plugin file is then optional. Tested with 3.18 and 3.24.
 - **Baked Goods - Skyrim Engine Fixes** - It repairs how the game counts the noise of loud actions. The noise meter sees that repair and follows it. Tested with 1.9.4.
 - **Mods that change sneak settings** (Requiem, LoreRim and others) - The meters read the game's live settings, so their changes show up on them. Tested in LoreRim.
 - **Prisma UI and Magelight UI** - Prisma UI is used first. With only Magelight UI installed, it uses that; the ini can switch the order (iUIMod).
 
 ## Installation instructions
 1. Install the requirements above first.
-2. Install this mod with your mod manager and enable SneakNoiseIndicator.esp. If you use SKSE Menu Framework, you can leave the .esp off.
+2. Install this mod with your mod manager. The installer asks which settings page you want:
+   - **Mod Configuration menu (SkyUI):** installs SneakNoiseIndicator.esp too. Enable it.
+   - **SKSE Menu Framework only:** no .esp. Needs SKSE Menu Framework.
 3. Sneak. The meters show left of the crosshair.
-4. Change their look, or switch one off, in the Mod Configuration menu, or in SKSE Menu Framework, under Noise and Light Indicators.
+4. To move the meters, change their look or switch one off, open the settings page. Under "Shape and place" you can turn, resize and move them.
+   - With SkyUI: press Escape, choose Mod Configuration, then Sneak Noise and Light Indicators.
+   - With SKSE Menu Framework: open its window, then Sneak Noise and Light Indicators.
 
-Updating from an older version: install 1.2.0 in place of it. Your settings are kept. The mod was once called Sneak Noise Indicator, and its files still are.
+Updating from an older version: install 1.2.1 in place of it. Your settings are kept. Its files are still called SneakNoiseIndicator.
 
 Settings you change in the game are kept in Documents\My Games\Skyrim Special Edition\SKSE\SneakNoiseIndicator_Settings.ini and apply to every save. Delete that file to go back to the defaults.
 
@@ -70,19 +74,21 @@ Taking a picture of the meters: the game's own Print Screen key leaves them out.
 
 Tested with Mod Organizer 2. Not tested with Vortex.
 
-Installing by hand: copy everything in the archive except README.txt into your Skyrim "Data" folder, then enable SneakNoiseIndicator.esp.
+Installing by hand: copy what is inside the archive's "Main" folder into your Skyrim "Data" folder. For the page in the Mod Configuration menu, do the same with "Menu plugin" and enable SneakNoiseIndicator.esp.
 
 Safe to add mid-playthrough.
 
 ## Bug reports
-1. Open Noise and Light Indicators, page Help, in the Mod Configuration menu or in SKSE Menu Framework.
+1. Open Sneak Noise and Light Indicators, page Help, in the Mod Configuration menu or in SKSE Menu Framework.
 2. **Create bug report** packs everything needed into one .zip and shows it in Windows Explorer behind the game (Alt+Tab).
 3. **Report on GitHub**, on the same page, opens a new issue here: fill in the form and drag the .zip into it.
 
-Your Windows user name and your character's name are taken out of the report before it is made.
+Your Windows user name, your PC's name and your characters' names are taken out of the report before it is made. No script catches everything, so have a quick look inside before you post it. It also lists your mods and your PC's hardware.
+
+**Bug reports from 1.0.0, 1.1.0 and 1.2.0** can still hold the name of another of your characters, your PC's name or, in rare cases, your Windows user name. If you posted one, delete that .zip and make a new one with 1.2.1.
 
 ## Licence
-Patches, translations and add-ons welcome: credit SolCitrin. Mod lists and mod packs may include it. Please don't re-upload the mod itself without asking me first. Never sell it.
+Patches, translations, add-ons and reskins welcome: credit SolCitrin and list this mod as required. A reskin may include changed copies of arc.css and arc.js, no other files of this mod. Mod lists and mod packs may include it. Please don't re-upload the mod itself without asking me first. Never sell it.
 
 ## Shout outs
 - StarkMP, for Prisma UI.
@@ -94,4 +100,4 @@ Patches, translations and add-ons welcome: credit SolCitrin. Mod lists and mod p
 
 ## User appreciation
 - Goodwick - suggested a light meter (1.1.0).
-- WallRockTree - suggested settings without an esp (1.2.0), and asked good questions about other stealth mods.
+- WallRockTree - suggested settings without an esp (1.2.0), the installer and the mod's new name (1.2.1), and asked good questions about other stealth mods.

@@ -1,20 +1,21 @@
 name: Bug report
-description: Something in Noise and Light Indicators doesn't work as it should.
+description: Something in Sneak Noise and Light Indicators doesn't work as it should.
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
         Thanks for reporting! The bug report .zip answers most questions straight away, so please attach it.
-        Make it in the game: Mod Configuration menu or SKSE Menu Framework > Noise and Light Indicators > Help > Create bug report.
-        Your Windows user name and your character's name are already taken out of it.
+        Make it in the game: Mod Configuration menu or SKSE Menu Framework > Sneak Noise and Light Indicators > Help > Create bug report.
+        Your Windows user name, your PC's name and your characters' names are taken out of it. No script catches everything, so have a quick look inside before you post it.
+        Is your version older than 1.2.1? Please update first: older reports can still hold some of these names.
 
   - type: input
     id: sni-version
     attributes:
-      label: Noise and Light Indicators version
-      description: Shown in the Mod Configuration menu > Noise and Light Indicators > Help > Version, and at the top of summary.txt in the report.
-      placeholder: 1.0.0
+      label: Sneak Noise and Light Indicators version
+      description: Shown in the Mod Configuration menu > Sneak Noise and Light Indicators > Help > Version, and at the top of summary.txt in the report.
+      placeholder: 1.2.1
     validations:
       required: true
 

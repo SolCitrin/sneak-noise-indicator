@@ -1,13 +1,15 @@
-Noise and Light Indicators
+Sneak Noise and Light Indicators
 Copyright (c) 2026 SolCitrin
 
 You may:
 - make patches, translations and add-ons for this mod and share them, if you credit SolCitrin and list this mod as
-  required (they should not contain this mod's own files);
+  required (they should not contain this mod's own files, except as the next line allows);
+- make reskins and share them: they may contain changed copies of arc.css and arc.js, and no other file of this mod.
+  Credit SolCitrin and list this mod as required;
 - include this mod in mod lists and mod packs, unchanged, with credit to SolCitrin.
 
 You may not:
-- re-upload this mod, changed or unchanged, anywhere else without asking SolCitrin first;
+- re-upload this mod, changed or unchanged, anywhere else without asking SolCitrin first (reskins as above are fine);
 - sell this mod or any part of it, or put it behind a paywall.
 
 The DLL contains code from other projects under their own licences. Their notices are in
