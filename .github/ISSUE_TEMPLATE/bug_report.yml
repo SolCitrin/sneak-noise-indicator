@@ -15,7 +15,7 @@ body:
     attributes:
       label: Sneak Noise and Light Indicators version
       description: Shown in the Mod Configuration menu > Sneak Noise and Light Indicators > Help > Version, and at the top of summary.txt in the report.
-      placeholder: 1.2.1
+      placeholder: 1.3.0
     validations:
       required: true
 
@@ -24,6 +24,7 @@ body:
     attributes:
       label: Skyrim version
       options:
+        - "1.5.97"
         - "1.6.1170"
         - "1.7.104 (newest Steam)"
         - Other / not sure
