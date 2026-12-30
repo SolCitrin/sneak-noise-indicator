@@ -5,7 +5,7 @@ Sneaking in Skyrim is guesswork. Did that step make a noise? Is running in boots
 
 Sneak Noise and Light Indicators puts two small meters beside your crosshair while you sneak: one for noise, one for light. They show exactly what the game itself works out.
 
-**New in 1.4.0:** you no longer need a UI mod for the meters. With Prisma UI - Next-Gen Web UI Framework or Magelight UI installed, they work as before. Without either, Skyrim's own UI draws the same meters.
+**New in 1.5.0:** a meter editor. Give each meter its own place, size, shape and colours with the mouse, over a still picture of your game. It needs Prisma UI - Next-Gen Web UI Framework or Magelight UI. Without either, the simple settings stay as they are.
 
 **Noise:** the more of its nine steps light up, the louder you are. It counts how fast you move, the weight of your armour, Muffle and other effects, and loud actions like a weapon swing, a spell or a bow shot.
 
@@ -24,11 +24,12 @@ I made it for my own stealth archer in LoreRim, where the sneak settings are not
 
 ## Main features
 - **A noise meter:** nine steps from quiet (pale) to near (amber) to loud (red). Each step is about one and a half times as loud as the one before.
-- **A light meter:** how much light falls on you where you stand, from deep blue (dark) to warm yellow (bright). It sits just outside the noise meter. While you move, a dark part on top shows how much easier moving makes you to see. Invisible? Then only an empty outline is left.
+- **A light meter:** how much light falls on you where you stand, from deep blue (dark) to warm yellow (bright). It sits just outside the noise meter, unless you move it in the editor. While you move, a dark part on top shows how much easier moving makes you to see. Invisible? Then only an empty outline is left.
 - **The game's own sums:** moving, running, armour weight, Muffle and similar effects, and actions such as swinging, casting and shooting. A loud action keeps its steps lit for as long as the game counts it, which it turns out is shockingly long at times.
 - **Rain sign:** with Dynamic Weather and Time Based Detection installed, a small cloud shows while rain makes you harder to hear, and the noise meter takes it into account.
 - **Two shapes:** arcs or flat bars, turned to any side of the crosshair. Left of the crosshair by default.
 - **Settings in the game:** each meter has its own switch and opacity. Shape, rotation, size and position apply to both. All in the Mod Configuration menu or in SKSE Menu Framework, with a live preview. Changes are kept for every save. Both menus change the same settings, so use whichever you like. The meters themselves are the same either way.
+- **A meter editor:** on the settings page "Advanced Customization", switch it on and press "Open the meter editor". Move, resize, turn and colour each meter with the mouse, or start from a ready-made look, one of them a ring around a mini-map. The game stands still while it is open. Switch it off and the simple settings count again; what you made is kept. Opacity stays on the settings page. Needs Prisma UI - Next-Gen Web UI Framework or Magelight UI.
 - **Out of the way:** shows only while sneaking. Hidden in menus, conversations, loading screens and while the HUD is off.
 - **Prisma UI, Magelight UI or neither:** without a UI mod, Skyrim's own UI (Flash) draws the meters. "Drawn by" on the settings page shows which one is at work and lets you pick another. I use Prisma primarily.
 - **Bug report:** one button packs the logs into one .zip for you to send.
@@ -41,7 +42,7 @@ The game's idea of light is not always what your eyes tell you. In vanilla Skyri
 - Skyrim 1.5.97, 1.6.1170 or 1.7.104 (the newest Steam version). Tested on all three; 1.5.97 only by script, in a small setup. Not for Skyrim VR.
 - SKSE64 (Skyrim Script Extender) for your game version. Tested with 2.0.20 on 1.5.97, 2.2.6 on 1.6.1170 and 2.3.1 on 1.7.104.
 - Address Library for SKSE Plugins (All in One). Tested with versions 11 and 13.
-- Optional: Prisma UI - Next-Gen Web UI Framework, or Magelight UI 1.10.0 or newer. Without either, Skyrim's own UI draws the meters. Tested with Prisma UI 1.4.1 on 1.6.1170, and Prisma UI 1.5.1 and Magelight UI 1.11.0 on 1.7.104. On 1.5.97, this version was tested with Skyrim's own UI only.
+- Optional: Prisma UI - Next-Gen Web UI Framework, or Magelight UI 1.10.0 or newer. Without either, Skyrim's own UI draws the meters, but there is no meter editor. Tested with Prisma UI 1.4.1 on 1.6.1170, Prisma UI 1.5.1 on 1.5.97 and 1.7.104, and Magelight UI 1.11.0 (not on 1.5.97).
 - Optional: SkyUI or SKSE Menu Framework, for the settings page. Without either the meters still work; change the settings in SneakNoiseIndicator.ini instead.
 
 ## Recommended Companion Mods
@@ -60,6 +61,11 @@ Sneaking by light works much better in LoreRim than in the plain game. These two
 ## Known issues
 - With the Flash meter, a reskin made of changed arc.css and arc.js files doesn't show. Those two files are only used with Prisma UI and Magelight UI.
 - On Skyrim 1.5.97 the noise meter can't see the repair in Baked Goods - Skyrim Engine Fixes (see Compatibility).
+- The meter editor needs Prisma UI or Magelight UI. With the Flash meter you have the simple settings only.
+- The meter editor is made for the mouse. It was not tested with a controller.
+- The picture behind the editor can miss things that other mods draw over the screen, such as a mini-map in the first seconds in a new place. Close the editor and open it again for a new picture.
+- The "Mini-map ring" look was fitted around one mini-map on a 1920 x 1080 screen. Around another map you may have to move or resize it.
+- A reskin with its own older arc.js ignores what you made in the editor.
 
 ## Installation instructions
 1. Install the requirements above first.
@@ -68,14 +74,17 @@ Sneaking by light works much better in LoreRim than in the plain game. These two
    - **SKSE Menu Framework only:** no .esp. Needs SKSE Menu Framework.
 3. Sneak. The meters show left of the crosshair.
 4. To move the meters, change their look or switch one off, open the settings page. Under "Shape and place" you can turn, resize and move them.
+5. For more, open the page "Advanced Customization", switch it on and press "Open the meter editor". It needs Prisma UI - Next-Gen Web UI Framework or Magelight UI. Every change is saved. Esc closes it.
    - With SkyUI: press Escape, choose Mod Configuration, then Sneak Noise and Light Indicators.
    - With SKSE Menu Framework: open its window, then Sneak Noise and Light Indicators.
 
-Updating from an older version: install 1.4.0 in place of it. Your settings are kept. Its files are still called SneakNoiseIndicator.
+Updating from an older version: install 1.5.0 in place of it. Your settings are kept. Its files are still called SneakNoiseIndicator.
 
 Settings you change in the game are kept in Documents\My Games\Skyrim Special Edition\SKSE\SneakNoiseIndicator_Settings.ini and apply to every save. Delete that file to go back to the defaults.
 
-Taking a picture of the meters: use Win+Alt+Print Screen (Windows). The game's own Print Screen key can leave them out.
+What you make in the meter editor is kept in SneakNoiseIndicator_Look.json in the same folder.
+
+Taking a picture of the meters: with Prisma UI or Magelight UI, the game's own Print Screen key leaves them out. Win+Alt+Print Screen (Windows) gets them in.
 
 Tested with Mod Organizer 2. Not tested with Vortex.
 
@@ -108,3 +117,5 @@ Patches, translations, add-ons and reskins welcome: credit SolCitrin and list th
 - WallRockTree - suggested settings without an esp (1.2.0), the installer and the mod's new name (1.2.1), and asked good questions about other stealth mods, and general useful advice.
 - elowenn and mct2155 - asked for Skyrim 1.5.97 (1.3.0).
 - Sorlomon - asked for a version that needs no UI mod (1.4.0).
+- Goodwick and jimspaz21 - asked for more looks (1.5.0).
+- brianadragon - asked for meters around a mini-map (1.5.0).
